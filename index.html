@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Shonichi Anindya Ramadhani | Pertaruhan Cinta</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#22c55e;
+  --yellow:#fde047;
+  --soft:#f7fee7;
+  --dark:#14532d;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Poppins,sans-serif;
+  background:
+    radial-gradient(circle at top right,#fde04766,transparent 45%),
+    radial-gradient(circle at bottom left,#22c55e55,transparent 45%),
+    linear-gradient(180deg,#f7fee7,#ecfccb);
+  color:var(--dark);
+}
+
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:60px 20px;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:90px 20px 70px;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:46px;
+  margin-bottom:16px;
+}
+.hero p{
+  max-width:760px;
+  margin:0 auto;
+  font-size:18px;
+  line-height:1.7;
+}
+
+/* ROULETTE */
+.roulette{
+  text-align:center;
+  margin:80px 0 90px;
+}
+.roulette h2{
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  margin-bottom:24px;
+}
+.roulette-box{
+  width:320px;
+  height:90px;
+  margin:0 auto 28px;
+  border-radius:24px;
+  background:linear-gradient(135deg,#ffffffcc,#f7fee7cc);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  font-weight:500;
+  box-shadow:0 20px 45px rgba(0,0,0,.15);
+}
+.roulette button{
+  padding:14px 36px;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(135deg,#22c55e,#fde047);
+  color:#14532d;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* LIGHTSTICK */
+.lightstick{
+  text-align:center;
+  margin:90px 0 110px;
+}
+.lightstick h2{
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  margin-bottom:26px;
+}
+.lightstick button{
+  padding:16px 40px;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(135deg,#22c55e,#fde047);
+  color:#14532d;
+  font-size:16px;
+  font-weight:500;
+  cursor:pointer;
+  box-shadow:0 18px 40px rgba(34,197,94,.45);
+}
+
+/* OVERLAY */
+.light-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(2px);
+  opacity:0;
+  pointer-events:none;
+  transition:.6s;
+  z-index:50;
+  overflow:hidden;
+}
+.light-overlay.active{
+  opacity:1;
+  pointer-events:auto;
+}
+.light{
+  position:absolute;
+  bottom:-40px;
+  width:6px;
+  height:28px;
+  border-radius:6px;
+  animation:wave 4s linear infinite;
+}
+.light.green{
+  background:#22c55e;
+  box-shadow:0 0 12px #22c55e;
+}
+.light.yellow{
+  background:#fde047;
+  box-shadow:0 0 12px #fde047;
+}
+@keyframes wave{
+  from{transform:translateY(0) rotate(-5deg);opacity:0}
+  to{transform:translateY(-120vh) rotate(5deg);opacity:1}
+}
+
+/* MESSAGE */
+.message-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  margin:90px 0;
+}
+.message{
+  background:rgba(255,255,255,.85);
+  border-radius:28px;
+  padding:32px;
+  box-shadow:0 25px 55px rgba(0,0,0,.12);
+}
+.message h3{color:#16a34a}
+
+/* PHOTO STACK */
+.photo-stack{
+  display:flex;
+  justify-content:center;
+  margin:120px 0 100px;
+}
+.stack{
+  position:relative;
+  width:520px;
+  height:380px;
+}
+.photo{
+  position:absolute;
+  width:260px;
+  height:360px;
+  object-fit:cover;
+  border-radius:26px;
+  box-shadow:0 28px 60px rgba(0,0,0,.25);
+  transition:.6s;
+}
+.photo.left{left:0;top:40px;transform:rotate(-8deg) scale(.95)}
+.photo.center{left:130px;top:0;z-index:3}
+.photo.right{right:0;top:40px;transform:rotate(8deg) scale(.95)}
+.photo:hover{transform:scale(1.06) rotate(0deg);z-index:5}
+
+/* QUOTE */
+.quote{
+  max-width:820px;
+  margin:0 auto 110px;
+  background:linear-gradient(135deg,#ffffffcc,#f7fee7cc);
+  padding:55px 45px;
+  border-radius:42px;
+  text-align:center;
+  box-shadow:0 35px 70px rgba(0,0,0,.14);
+}
+
+/* CONFETTI */
+.confetti{position:fixed;inset:0;pointer-events:none}
+.confetti span{position:absolute;animation:fall 4s linear infinite}
+@keyframes fall{
+  from{transform:translateY(-10vh) rotate(0deg)}
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+
+@media(max-width:900px){
+  .message-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="confetti" id="confetti"></div>
+<div class="light-overlay" id="lightOverlay"></div>
+
+<div class="container">
+
+<section class="hero">
+  <h1>Happy Shonichi 🥭⭐🎤💚</h1>
+  <p>
+    Selamat untuk <strong>Anindya Ramadhani</strong> atas shonichi pertamanya
+    di setlist <strong>Pertaruhan Cinta</strong>.<br>
+    Terima kasih sudah berdiri di panggung dan memberikan penampilan terbaik di JKT48.
+  </p>
+</section>
+
+<section class="roulette">
+  <h2>Di unit song manakah Anin akan tampil hari ini? 🥭🎤</h2>
+  <div class="roulette-box" id="rouletteText">?</div>
+  <button onclick="spinRoulette()">Putar Roulette</button>
+</section>
+
+<section class="lightstick">
+  <h2>Terangi panggung untuk Anin 💚🥭</h2>
+  <button id="lightBtn" onclick="toggleLightstick()">Nyalakan Lightstick</button>
+</section>
+
+  <section class="message-grid">
+    <div class="message">
+      <h3>Hari Pertama di Setlist</h3>
+      <p>
+        Shonichi adalah langkah awal di sebuah setlist.
+        Hari ini, Anin memulai perjalanannya di <em>Pertaruhan Cinta</em>,
+        membawa usaha, fokus, dan semangat untuk terus berkembang di setiap pertunjukan.
+      </p>
+    </div>
+    <div class="message">
+      <h3>Dukungan dari Fans</h3>
+      <p>
+        Setiap penampilan di panggung selalu ditemani dukungan.
+        Sorakan, tepuk tangan, dan kepercayaan dari fans
+        akan selalu menyertai setiap langkah Anin bersama JKT48.
+      </p>
+    </div>
+  </section>
+
+<section class="photo-stack">
+  <div class="stack">
+    <img src="anin1.jpg" class="photo left">
+    <img src="anin2.jpg" class="photo center">
+    <img src="anin3.jpg" class="photo right">
+  </div>
+</section>
+
+  <section class="quote">
+    <h2>Pertaruhan Cinta</h2>
+    <p>
+      Terus berproses, terus belajar, dan terus menikmati setiap momen di panggung.
+      Semoga setlist ini menjadi bagian berharga
+      dalam perjalanan Anin bersama JKT48.
+    </p>
+  </section>
+
+</div>
+
+<script>
+/* ROULETTE */
+const units=["Dai Dai Dai","Sahabat atau Cinta","Onyx","Percik Kecil"];
+let spinning=false;
+function spinRoulette(){
+  if(spinning) return;
+  spinning=true;
+  const t=document.getElementById("rouletteText");
+  let i=0;
+  const s=setInterval(()=>{
+    t.textContent=units[Math.floor(Math.random()*units.length)];
+    if(++i>20){clearInterval(s);spinning=false}
+  },100);
+}
+
+/* LIGHTSTICK */
+let lightOn=false;
+function toggleLightstick(){
+  const o=document.getElementById("lightOverlay");
+  const b=document.getElementById("lightBtn");
+  lightOn=!lightOn;
+  if(lightOn){
+    o.classList.add("active");
+    b.innerText="Matikan Lightstick";
+    o.innerHTML="";
+    for(let i=0;i<80;i++){
+      const l=document.createElement("div");
+      l.className="light "+(Math.random()>.5?"green":"yellow");
+      l.style.left=Math.random()*100+"%";
+      l.style.animationDuration=3+Math.random()*3+"s";
+      o.appendChild(l);
+    }
+  }else{
+    o.classList.remove("active");
+    b.innerText="Nyalakan Lightstick";
+    o.innerHTML="";
+  }
+}
+</script>
+
+</body>
+</html>
